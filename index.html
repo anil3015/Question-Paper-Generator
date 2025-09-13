@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Question Paper Generator</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+    <!-- Animated Background -->
+    <div class="background"></div>
+    
+    <!-- Login Page -->
+    <div id="loginPage" class="page active">
+        <div class="glass-container login-container">
+            <div class="login-header">
+                <h1 class="glow-text">Question Paper Generator</h1>
+                <p>Generate intelligent concept-based questions from your content</p>
+            </div>
+            
+            <form id="loginForm" class="login-form">
+                <div class="input-group">
+                    <input type="email" id="email" placeholder="Gmail Address" required>
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div class="input-group">
+                    <input type="password" id="password" placeholder="Password" required>
+                    <div class="input-glow"></div>
+                </div>
+                
+                <div id="loginError" class="error-message"></div>
+                
+                <button type="submit" class="glow-button login-btn">
+                    <span>Login</span>
+                    <div class="button-glow"></div>
+                </button>
+                
+                <div class="demo-credentials">
+                    <p><small>Demo: admin@gmail.com / password123</small></p>
+                </div>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Main Application -->
+    <div id="mainPage" class="page">
+        <header class="app-header">
+            <h1 class="glow-text">Question Paper Generator</h1>
+            <button id="logoutBtn" class="logout-btn">Logout</button>
+        </header>
+        
+        <main class="main-content">
+            <!-- Text Input Panel -->
+            <section class="glass-panel input-panel">
+                <h2>📝 Content Input</h2>
+                <div class="textarea-container">
+                    <textarea id="contentInput" placeholder="Paste your module content, chapter notes, or educational material here...
+
+Example: Physics content about motion, chemistry concepts, biology processes, mathematical theorems, etc.
+
+The system will analyze your content and generate meaningful educational questions based on key concepts and terms."></textarea>
+                    <div class="char-count">Characters: <span id="charCount">0</span></div>
+                </div>
+            </section>
+            
+            <!-- Selection Panel -->
+            <section class="glass-panel selection-panel">
+                <h2>⚙️ Question Settings</h2>
+                <div class="settings-grid">
+                    <div class="setting-group">
+                        <label for="shortAnswerCount">Short Answer Questions</label>
+                        <input type="number" id="shortAnswerCount" min="0" max="20" value="5">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="longAnswerCount">Long Answer Questions</label>
+                        <input type="number" id="longAnswerCount" min="0" max="10" value="3">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="shortAnswerMarks">Short Answer Marks</label>
+                        <input type="number" id="shortAnswerMarks" min="1" max="10" value="2">
+                    </div>
+                    
+                    <div class="setting-group">
+                        <label for="longAnswerMarks">Long Answer Marks</label>
+                        <input type="number" id="longAnswerMarks" min="1" max="20" value="5">
+                    </div>
+                </div>
+                
+                <button id="generateBtn" class="glow-button generate-btn">
+                    <span>🚀 Generate Question Paper</span>
+                    <div class="button-glow"></div>
+                </button>
+            </section>
+            
+            <!-- Output Panel -->
+            <section id="outputPanel" class="glass-panel output-panel" style="display: none;">
+                <div class="output-header">
+                    <h2>📋 Generated Question Paper</h2>
+                    <button id="downloadBtn" class="glow-button download-btn">
+                        <span>📥 Download PDF</span>
+                        <div class="button-glow"></div>
+                    </button>
+                </div>
+                
+                <div id="questionPaper" class="question-paper">
+                    <!-- Generated questions will appear here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Loading Animation -->
+    <div id="loadingOverlay" class="loading-overlay">
+        <div class="loading-spinner"></div>
+        <p>Analyzing content and generating concept-based questions...</p>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>
